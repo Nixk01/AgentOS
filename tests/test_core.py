@@ -8,7 +8,9 @@ import pytest
 from agentos import (
     AgentOS,
     CallableSource,
+    ContextItem,
     ContextPolicy,
+    ContextSource,
     InMemorySource,
     PolicyError,
     RuleBasedPlanner,
@@ -230,8 +232,6 @@ def test_adapter_keeps_injection_text_inside_json_data_value(logs):
 
 
 def test_malformed_context_source_responses_do_not_crash():
-    from agentos import ContextSource
-
     class NoneSource(ContextSource):
         def retrieve(self, query, *, limit=20):
             return None  # type: ignore[return-value]
@@ -248,8 +248,6 @@ def test_malformed_context_source_responses_do_not_crash():
 
             return gen()  # type: ignore[return-value]
 
-    from agentos import ContextItem
-
     for src in (NoneSource("n"), DictSource("d"), RaisingGenSource("g")):
         res = AgentOS().prepare_context("q", [src])
         assert res.metrics.source_errors == 1
@@ -259,8 +257,6 @@ def test_malformed_context_source_responses_do_not_crash():
 
 
 def test_aprepare_context_propagates_cancellation():
-    from agentos import ContextSource
-
     class CancelSource(ContextSource):
         def retrieve(self, query, *, limit=20):
             return []

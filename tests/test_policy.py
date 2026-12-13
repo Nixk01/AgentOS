@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 import json
-from datetime import timedelta
+from datetime import datetime, timedelta
 
 import pytest
 
@@ -268,8 +268,6 @@ def test_load_policy_invalid_yaml_raises_policy_error(tmp_path):
 
 
 def test_evaluate_accepts_naive_now_datetime():
-    from datetime import datetime
-
     eff = EffectivePolicy([ContextPolicy(name="p", max_age_days=30)])
     old = item(timestamp=NOW - timedelta(days=90))
     naive_now = datetime(2026, 12, 1, 9, 0)

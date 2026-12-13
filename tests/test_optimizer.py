@@ -1,11 +1,11 @@
 from __future__ import annotations
 
 import random
-from datetime import timedelta
+from datetime import datetime, timedelta
 
 import pytest
 
-from agentos import BudgetOptimizer, ContextItem, ContextPlan
+from agentos import BudgetOptimizer, CallableSource, ContextItem, ContextPlan
 from agentos.assembly import dedupe
 from conftest import NOW
 
@@ -171,8 +171,6 @@ def test_optimizer_accepts_boundary_configuration():
 
 
 def test_optimizer_handles_naive_now_and_future_timestamps():
-    from datetime import datetime
-
     future = mk(1, "payment api error", score=0.9, timestamp=NOW + timedelta(days=10))
     naive_now = datetime(2026, 12, 1, 9, 0)
     opt = BudgetOptimizer()
@@ -188,8 +186,6 @@ def test_optimizer_zero_budget_selects_nothing():
 
 
 def test_callable_source_bounds_generator_output():
-    from agentos import CallableSource
-
     produced = 0
 
     def infinite(query, limit):

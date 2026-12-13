@@ -11,10 +11,10 @@ AgentOS prepares context. It never calls an LLM; your application does that.
 from __future__ import annotations
 
 import asyncio
-from itertools import islice
 import time
 from collections.abc import Callable, Sequence
 from datetime import datetime, timezone
+from itertools import islice
 from typing import Any, Literal
 
 from .assembly import dedupe
@@ -231,11 +231,9 @@ class AgentOS:
                         )
                     # Policy matches on the registered source name, so a source cannot relabel its
                     # items to dodge source rules.
-                    item = (
-                        raw
-                        if raw.source == src.name
-                        else raw.model_copy(update={"source": src.name})
-                    )
+                    item = raw
+                    if item.source != src.name:
+                        item = item.model_copy(update={"source": src.name})
                     source_items.append(item)
             except Exception as exc:
                 record_source_error(src.name, exc)
