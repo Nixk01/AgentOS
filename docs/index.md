@@ -1,6 +1,6 @@
 # AgentOS Documentation
 
-<img src="../assets/agentos-banner.png" alt="AgentOS" width="320" />
+<img src="../assets/agentos-banner-card.png" alt="AgentOS" width="320" />
 
 **AgentOS** (`agentos-context` v0.1.0 alpha) is a policy-aware context budgeting SDK for AI agents and RAG pipelines.
 
