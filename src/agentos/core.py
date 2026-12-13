@@ -226,7 +226,9 @@ class AgentOS:
             try:
                 for raw in islice(outcome, self.retrieve_limit):
                     if not isinstance(raw, ContextItem):
-                        raise TypeError(f"source returned {type(raw).__name__} instead of ContextItem")
+                        raise TypeError(
+                            f"source returned {type(raw).__name__} instead of ContextItem"
+                        )
                     # Policy matches on the registered source name, so a source cannot relabel its
                     # items to dodge source rules.
                     item = raw

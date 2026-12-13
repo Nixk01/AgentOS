@@ -23,8 +23,10 @@ Wrap any existing retriever function `fn(query: str, limit: int)` returning `Con
 ```python
 from agentos import CallableSource
 
+
 def search(query: str, limit: int):
     return [{"id": "1", "content": "Timeout is 500ms.", "score": 0.92, "labels": ["ops"]}]
+
 
 src = CallableSource("vector_db", search, tags=["docs"])
 ```
@@ -36,6 +38,7 @@ src = CallableSource("vector_db", search, tags=["docs"])
 
 ```python
 from agentos import ContextItem, ContextSource
+
 
 class MySQLSource(ContextSource):
     def retrieve(self, query: str, *, limit: int = 20) -> list[ContextItem]:

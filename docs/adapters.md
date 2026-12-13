@@ -29,10 +29,12 @@ You can pass a custom `system=...` string to `to_openai_messages` and `to_anthro
 import asyncio
 from agentos import AgentOS
 
+
 async def main():
     agent = AgentOS(token_budget=500)
     result = await agent.aprepare_context(query, sources, policy)
     return result
+
 
 result = asyncio.run(main())
 ```
