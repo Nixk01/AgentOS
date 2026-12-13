@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-label="AgentOS icon">
+  <rect x="8" y="8" width="112" height="112" rx="24" fill="#0F172A" stroke="#1E293B" stroke-width="2"/>
+  <!-- Outer governance frame -->
+  <path d="M64 24L98 40V66C98 86 83 100 64 106C45 100 30 86 30 66V40L64 24Z" fill="none" stroke="#38BDF8" stroke-width="4" stroke-linejoin="round"/>
+  <!-- Three context budget bars -->
+  <rect x="44" y="48" width="40" height="7" rx="3.5" fill="#E2E8F0"/>
+  <rect x="44" y="61" width="32" height="7" rx="3.5" fill="#38BDF8"/>
+  <rect x="44" y="74" width="22" height="7" rx="3.5" fill="#14B8A6"/>
+  <!-- Policy gate dot -->
+  <circle cx="80" cy="77.5" r="4.5" fill="#14B8A6"/>
+</svg>
