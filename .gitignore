@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+.venv/
+dist/
+build/
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+FINAL_PRE_RELEASE_AUDIT.md
+RELEASE_HARDENING_REPORT.md
+RELEASE_CHECKLIST.md
