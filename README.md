@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="assets/agentos-banner.svg" alt="AgentOS — Context Orchestration Infrastructure for AI Agents" width="100%" />
+<img src="assets/agentos-banner.png" alt="AgentOS — Context Orchestration Infrastructure for AI Agents" width="520" />
 
 # AgentOS
 
